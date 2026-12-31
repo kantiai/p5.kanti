@@ -1,0 +1,1 @@
+{ "name": "p5.kanti-repo", "private": true, "type": "module", "scripts": { "build": "node build.js" } }

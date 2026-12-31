@@ -1,0 +1,14 @@
+name: Test in the real p5.js
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node build.js; git diff --exit-code p5.kanti.js
+          pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
+          python test/in_p5.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: picture, path: out }

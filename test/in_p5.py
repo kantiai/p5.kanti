@@ -53,6 +53,7 @@ with sync_playwright() as p:
             for i in range(60):
                 levels.append(page.evaluate("voice.getLevel()"))
                 if path == "/1.11.10/face" and kind == "chromium" and levels[-1] > max([0.12] + levels[:-1]):
+                    page.add_style_tag(content="a { display: none }")
                     page.screenshot(path=str(top / "out/p5.kanti.png"))
                 page.wait_for_timeout(50)
             assert max(levels) > 0.05 and not wrong, (levels, wrong)

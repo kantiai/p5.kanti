@@ -26,7 +26,7 @@ function setup() {
 function draw() {
   background(17, 24, 39);
   fill(52, 211, 153);
-  circle(200, 200, 80 + voice.getLevel() * 800);
+  circle(200, 200, 80 + voice.getLevel() * 250);
 }
 
 function mousePressed() {

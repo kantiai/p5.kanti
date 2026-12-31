@@ -8,6 +8,7 @@ jobs:
       - run: |
           node build.js; git diff --exit-code p5.kanti.js
           pip install -q playwright; python -m playwright install --with-deps chromium firefox > /dev/null
+          sudo apt-get install -y -qq pulseaudio > /dev/null; pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=out # Firefox stops the clock without a sound card
           python test/in_p5.py
       - uses: actions/upload-artifact@v4
         if: always()
